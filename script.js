@@ -2,7 +2,6 @@
  * wf-filters.js
  * Lightweight CMS filtering for Webflow
  * github.com/simonkoran1/wf-filters
- *
  * Attributes:
  *   wf-element="list"       — CMS collection list (w-dyn-items)
  *   wf-element="filters"    — Filter form wrapper
