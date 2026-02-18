@@ -1,3 +1,19 @@
+/*!
+ * wf-filters.js
+ * Lightweight CMS filtering for Webflow
+ * github.com/simonkoran1/wf-filters
+ *
+ * Attributes:
+ *   wf-element="list"       — CMS collection list (w-dyn-items)
+ *   wf-element="filters"    — Filter form wrapper
+ *   wf-element="clear"      — Clear all filters button
+ *   wf-field="tag"          — Tag field on hidden data divs inside each item
+ *   wf-value="Your Tag"     — Filter value on checkbox inputs
+ *   wf-activeclass="is-active" — Class to toggle on checked filter label
+ *   wf-emptyfacet="hide"    — Hide filter pill if no items match
+ *   wf-empty                — Empty state div shown when collection has no results
+ */
+
 (function () {
   const FILTER_FIELD  = 'wf-field';
   const FILTER_VALUE  = 'wf-value';
@@ -72,8 +88,8 @@
         if (visible) visibleCount++;
       });
 
-      const category = list.closest('.publications-category, .highlighted');
-      const emptyEl = category?.querySelector('[wf-empty]');
+      const emptyEl = list.closest('[class*="category"], [class*="highlighted"]')?.querySelector('[wf-empty]')
+        ?? list.closest('.w-dyn-list')?.querySelector('[wf-empty]');
       if (emptyEl) {
         emptyEl.style.display = visibleCount === 0 ? 'block' : 'none';
       }
